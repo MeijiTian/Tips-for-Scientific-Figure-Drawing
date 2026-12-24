@@ -2,6 +2,74 @@
 
  I would like to share some practical experience I have gained from preparing figures for ML/CV conference and journal papers.
 
+## Use as an AI Agent Skill / 作为 AI Agent Skill 使用
+
+This repository ships a cross-platform, bilingual (`EN / 中文`) [Agent Skill](https://agentskills.io) at [`skills/scientific-figure-drawing/`](./skills/scientific-figure-drawing/SKILL.md) compatible with **Antigravity**, **Claude Code**, **Codex**, and **Cursor**.
+
+本仓库内置跨平台、中英双语的 AI Agent Skill（[`skills/scientific-figure-drawing/`](./skills/scientific-figure-drawing/SKILL.md)），可直接用于 **Antigravity / Claude Code / Codex / Cursor**：
+
+### One-Command Install / 一键安装
+
+```bash
+npx skills add MeijiTian/Tips-for-Scientific-Figure-Drawing
+```
+
+### Manual / Symlink Install / 手动或软链安装
+
+```bash
+git clone https://github.com/MeijiTian/Tips-for-Scientific-Figure-Drawing.git
+
+# Antigravity (global)
+ln -s "$(pwd)/Tips-for-Scientific-Figure-Drawing/skills/scientific-figure-drawing" ~/.gemini/config/skills/scientific-figure-drawing
+
+# Claude Code (global)
+ln -s "$(pwd)/Tips-for-Scientific-Figure-Drawing/skills/scientific-figure-drawing" ~/.claude/skills/scientific-figure-drawing
+
+# Codex (global)
+ln -s "$(pwd)/Tips-for-Scientific-Figure-Drawing/skills/scientific-figure-drawing" ~/.codex/skills/scientific-figure-drawing
+
+# Cursor (per-project)
+ln -s "$(pwd)/Tips-for-Scientific-Figure-Drawing/skills/scientific-figure-drawing" <project>/.cursor/skills/scientific-figure-drawing
+```
+
+> **Local Overrides / 本机个性化覆盖**：The open-source skill stays 100% portable (no hardcoded paths, virtualenvs, or private packages). Keep machine-specific preferences (custom Python paths, domain colormaps) in your local `GEMINI.md` / `AGENTS.md` / `CLAUDE.md`.
+> 开源 Skill 保持 100% 跨平台可移植（无任何本机绝对路径或私有包）；个人环境偏好请放在本机 `GEMINI.md` / `AGENTS.md` / `CLAUDE.md` 中覆盖。
+
+### What's Inside / 仓库结构与核心能力
+
+- **3 Task Modes SOP**：Mode A（Matplotlib 数据图/对比图 + 自动体检 + 视觉自检）、Mode B（扁平圆角方法图/SVG 公式）、Mode C（5 维结构化审图）。
+- **Single-Paper Visual Contract**：[`paper_style.yaml`](./skills/scientific-figure-drawing/templates/paper_style.yaml) 锁死整篇论文的栏宽、字体、≤ 3 主色及每个方法的 `color + marker + hatch`。
+- **Executable Auditor**：[`audit_figure.py`](./skills/scientific-figure-drawing/scripts/audit_figure.py) 自动检测 PDF/PNG 物理宽度、内嵌无衬线字体（拦截 Type 3）、光栅有效 DPI（≥ 300）与边缘裁切。
+- **Optional OSS Font Installer**：[`install_oss_fonts.py`](./skills/scientific-figure-drawing/scripts/install_oss_fonts.py) 帮助 Linux 用户一键安装开源 Google 无衬线字体（`Arimo` / `Inter` / `Noto Sans` / `IBM Plex Sans`）。
+- **Runnable Examples**：折线图、分组箱线图（hatch + 显著性标注）、医学影像对比+误差图（512×512）、圆角 SVG 方法框图。
+
+```text
+Tips-for-Scientific-Figure-Drawing/
+├── README.md
+├── LICENSE
+└── skills/
+    └── scientific-figure-drawing/
+        ├── SKILL.md                           # Core rules, 3-mode SOP, progressive-disclosure index
+        ├── references/
+        │   ├── venue-dimensions.md            # CVPR/IEEE/MICCAI/NeurIPS/ICML/Nature/MedIA/JCI table
+        │   ├── palettes-and-colormaps.md      # <=3 primary hex palettes, hatches, error colormaps
+        │   ├── method-diagrams.md             # Flat rounded boxes, subtle shadows, SVG LaTeX math
+        │   └── medical-imaging.md             # L/R orientation, voxel aspect, HU windows, scale bars
+        ├── scripts/
+        │   ├── audit_figure.py                # Automated PDF/PNG PASS/WARN/FAIL auditor
+        │   └── install_oss_fonts.py           # Optional open-source sans-serif font installer
+        └── templates/
+            ├── paper_style.yaml               # Single-paper cross-figure visual contract
+            ├── mpl_style.py                   # Cross-platform Matplotlib rcParams & plot helpers
+            └── examples/
+                ├── line_chart.py
+                ├── box_plot.py
+                ├── comparison_error_map.py
+                └── method_diagram_svg.py
+```
+
+---
+
  # Overview
 In my view, a well-designed scientific figure usually depends on the following three aspects:
 

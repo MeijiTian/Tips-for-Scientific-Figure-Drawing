@@ -1,0 +1,97 @@
+# Single-Paper Visual Contract / 单篇论文跨图一致视觉契约
+# Reuse this file across every figure script and method diagram in the same paper.
+# 在同一篇论文的所有绘图脚本与方法框图中统一读取此文件，锁死字体、栏宽、配色与方法标识。
+
+paper:
+  title: "My Paper Title"
+  venue: cvpr                # cvpr | iccv | eccv | miccai | lncs | ieee | tpami | tmi | neurips | iclr | icml | nature | media | elsevier | jci
+  default_column: single     # single | 1.5 | double
+  dpi: 300                   # Minimum raster / preview export DPI
+  use_tex: false             # Only enabled automatically if pdflatex is installed / 仅在本地检测到 pdflatex 时启用
+
+# Optional custom canvas overrides (leave null to use venue preset / 留空则使用期刊预设)
+canvas:
+  single_in: null
+  one_and_half_in: null
+  double_in: null
+
+typography:
+  # Cross-platform sans-serif fallback chain / 跨平台无衬线字体回退链
+  preferred_fonts:
+    - Arial
+    - Helvetica
+    - Aptos
+    - Arimo
+    - Liberation Sans
+    - Inter
+    - Noto Sans
+    - DejaVu Sans
+  base_size_pt: 8.0
+  title_size_pt: 8.5
+  label_size_pt: 8.0
+  tick_size_pt: 7.0
+  legend_size_pt: 7.0
+  annotation_size_pt: 7.0
+
+# Keep <= 3 chromatic primary colors / 主色严格控制在 3 种以内
+palette:
+  primary:
+    ours: "#0072B2"          # Deep Blue (Okabe-Ito) — proposed method / 本文方法
+    accent: "#D55E00"        # Vermilion — strongest baseline / ROI highlight / 对比强调
+    secondary: "#009E73"     # Bluish Green — auxiliary / normal / 辅助或正常语义
+  neutral:
+    ink: "#1F2933"           # Dark charcoal text (softer than pure black)
+    spine: "#4A5568"         # Axis spines & ticks
+    muted: "#6E7781"         # Classical baselines / secondary labels
+    grid: "#E2E6EA"          # Subtle background gridlines
+    surface: "#F4F6F8"       # Neutral diagram box fill
+  semantic:
+    warning: "#C0392B"
+    positive: "#009E73"
+  soft_fills:                # Matching tints for method diagrams / 方法框图浅色填充
+    ours: "#E6F1F8"
+    accent: "#FBECE5"
+    secondary: "#E5F5F0"
+    neutral: "#F4F6F8"
+  error_maps:
+    unidirectional: "magma"  # Forbidden: jet, rainbow, hsv
+    diverging: "RdBu_r"      # Pair with TwoSlopeNorm(vcenter=0)
+
+# Fixed visual identity per method across ALL figures / 所有图表中固定每个方法的视觉编码
+methods:
+  ours:
+    label: "MethodName (Ours)"
+    color: "#0072B2"
+    marker: "o"
+    linestyle: "-"
+    linewidth: 2.0
+    hatch: ""
+    zorder: 10
+    is_ours: true
+  baseline_a:
+    label: "Baseline A"
+    color: "#D55E00"
+    marker: "s"
+    linestyle: "--"
+    linewidth: 1.3
+    hatch: "///"
+    zorder: 6
+    is_ours: false
+  baseline_b:
+    label: "Baseline B"
+    color: "#009E73"
+    marker: "^"
+    linestyle: "-."
+    linewidth: 1.3
+    hatch: "\\\\\\"
+    zorder: 5
+    is_ours: false
+  baseline_c:
+    label: "Baseline C"
+    color: "#6E7781"
+    marker: "D"
+    linestyle: ":"
+    linewidth: 1.2
+    hatch: "..."
+    zorder: 4
+    is_ours: false
